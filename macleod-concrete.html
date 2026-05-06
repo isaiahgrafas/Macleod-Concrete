@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MacLeod Concrete | Tauranga Concreting Specialists</title>
+<link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --concrete: #d4cfc8;
+  --light-concrete: #e8e4de;
+  --pale: #f2efea;
+  --white: #faf9f7;
+  --mid-grey: #8c8880;
+  --dark-grey: #4a4740;
+  --charcoal: #2a2825;
+  --black: #18170f;
+  --orange: #d4621a;
+  --orange-light: #e8832a;
+  --orange-muted: rgba(212,98,26,0.1);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Source Serif 4', serif; background: var(--pale); color: var(--black); overflow-x: hidden; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 3rem;
+  background: rgba(24,23,15,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212,98,26,0.2);
+}
+.nav-logo { font-family: 'Fjalla One', sans-serif; font-size: 1.3rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--white); text-decoration: none; }
+.nav-logo span { color: var(--orange); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a { color: var(--mid-grey); text-decoration: none; font-family: 'Fjalla One', sans-serif; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--orange); }
+.nav-cta { background: var(--orange) !important; color: var(--white) !important; padding: 0.55rem 1.5rem; border-radius: 1px; }
+.nav-cta:hover { background: var(--orange-light) !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh; padding-top: 80px;
+  background: var(--charcoal);
+  display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; overflow: hidden;
+}
+
+/* Concrete texture */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.012) 2px, rgba(255,255,255,0.012) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(255,255,255,0.008) 3px, rgba(255,255,255,0.008) 6px);
+  pointer-events: none;
+}
+
+.hero-left { display: flex; flex-direction: column; justify-content: center; padding: 5rem 4rem 5rem 3rem; position: relative; z-index: 2; }
+
+.hero-kicker { font-family: 'Fjalla One', sans-serif; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--orange); margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem; animation: fadeUp 0.7s ease 0.1s both; }
+.hero-kicker::before { content: ''; width: 30px; height: 2px; background: var(--orange); display: block; }
+
+.hero-title { font-family: 'Fjalla One', sans-serif; font-size: clamp(3.5rem, 7vw, 8rem); line-height: 0.92; letter-spacing: 0.02em; text-transform: uppercase; color: var(--white); margin-bottom: 2rem; animation: fadeUp 0.7s ease 0.2s both; }
+.hero-title .orange { color: var(--orange); }
+.hero-title .outline { -webkit-text-stroke: 1px rgba(255,255,255,0.25); color: transparent; display: block; }
+
+.hero-desc { font-size: 1rem; color: var(--concrete); line-height: 1.85; font-weight: 300; max-width: 400px; margin-bottom: 3rem; animation: fadeUp 0.7s ease 0.35s both; }
+
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.7s ease 0.45s both; }
+.btn-orange { background: var(--orange); color: var(--white); padding: 1rem 2.5rem; border: none; font-family: 'Fjalla One', sans-serif; font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; border-radius: 1px; }
+.btn-orange:hover { background: var(--orange-light); transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: var(--concrete); padding: 1rem 2.5rem; border: 1px solid rgba(212,207,200,0.25); font-family: 'Fjalla One', sans-serif; font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; border-radius: 1px; }
+.btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+.hero-right { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; padding: 5rem 3rem 5rem 0; animation: fadeUp 0.7s ease 0.5s both; }
+
+.stat-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-left: 4px solid var(--orange); padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1.5rem; transition: background 0.2s; }
+.stat-card:hover { background: rgba(255,255,255,0.07); }
+.stat-num { font-family: 'Fjalla One', sans-serif; font-size: 3rem; color: var(--orange); line-height: 1; flex-shrink: 0; letter-spacing: -0.02em; }
+.stat-title { font-family: 'Fjalla One', sans-serif; font-size: 0.85rem; color: var(--white); letter-spacing: 0.08em; text-transform: uppercase; }
+.stat-desc { font-size: 0.78rem; color: var(--mid-grey); margin-top: 0.2rem; font-weight: 300; }
+
+/* ORANGE BAND */
+.orange-band { background: var(--orange); padding: 1rem 3rem; display: flex; align-items: center; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+.ob-item { display: flex; align-items: center; gap: 0.6rem; font-family: 'Fjalla One', sans-serif; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white); }
+.ob-slash { opacity: 0.4; }
+
+section { padding: 7rem 3rem; }
+.inner { max-width: 1200px; margin: 0 auto; }
+
+.sec-label { font-family: 'Fjalla One', sans-serif; font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--orange); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+.sec-label::before { content: ''; width: 20px; height: 2px; background: var(--orange); display: block; }
+.sec-title { font-family: 'Fjalla One', sans-serif; font-size: clamp(2.5rem, 5vw, 5rem); text-transform: uppercase; letter-spacing: 0.02em; line-height: 0.95; color: var(--black); margin-bottom: 1.5rem; }
+.sec-title .orange { color: var(--orange); }
+
+/* SERVICES */
+#services { background: var(--pale); }
+.services-header { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-bottom: 5rem; align-items: end; }
+.services-header p { font-size: 1rem; color: var(--mid-grey); line-height: 1.85; font-weight: 300; }
+
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(42,40,37,0.15); border: 2px solid rgba(42,40,37,0.15); }
+.svc { background: var(--pale); padding: 2.5rem 2rem; position: relative; overflow: hidden; transition: background 0.3s; cursor: default; }
+.svc::before { content: ''; position: absolute; top: 0; left: 0; width: 0; height: 3px; background: var(--orange); transition: width 0.3s; }
+.svc:hover { background: var(--light-concrete); }
+.svc:hover::before { width: 100%; }
+.svc-num { font-family: 'Fjalla One', sans-serif; font-size: 3.5rem; color: rgba(42,40,37,0.08); line-height: 1; margin-bottom: 1.5rem; transition: color 0.3s; }
+.svc:hover .svc-num { color: rgba(212,98,26,0.15); }
+.svc-name { font-family: 'Fjalla One', sans-serif; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--charcoal); margin-bottom: 0.75rem; }
+.svc-body { font-size: 0.87rem; color: var(--mid-grey); line-height: 1.75; font-weight: 300; }
+
+/* ABOUT */
+#about { background: var(--charcoal); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+.about-left .sec-title { color: var(--white); }
+.about-left .sec-label { color: var(--orange); }
+
+.quote-block { border-left: 4px solid var(--orange); padding-left: 2rem; margin-bottom: 2.5rem; }
+.quote-text { font-size: 1.3rem; font-style: italic; font-weight: 300; color: var(--concrete); line-height: 1.5; margin-bottom: 0.75rem; }
+.quote-attr { font-family: 'Fjalla One', sans-serif; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--orange); }
+
+.about-right p { font-size: 1rem; color: var(--concrete); line-height: 1.9; font-weight: 300; margin-bottom: 1.25rem; }
+.creds { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.06); margin-top: 2rem; }
+.cred { background: var(--charcoal); padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 0.75rem; font-family: 'Fjalla One', sans-serif; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--light-concrete); }
+.cred-dot { width: 8px; height: 8px; background: var(--orange); border-radius: 50%; flex-shrink: 0; }
+
+/* PROCESS */
+#process { background: var(--black); }
+.proc-header .sec-title { color: var(--white); }
+.proc-header .sec-label { color: var(--orange); }
+
+.proc-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 4rem; position: relative; }
+.proc-steps::before { content: ''; position: absolute; top: 28px; left: 6%; right: 6%; height: 2px; background: linear-gradient(90deg, transparent, var(--orange) 20%, var(--orange) 80%, transparent); opacity: 0.4; }
+.proc-step { padding: 0 1.5rem; text-align: center; }
+.proc-num { width: 56px; height: 56px; background: var(--orange); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-family: 'Fjalla One', sans-serif; font-size: 1.5rem; color: var(--white); position: relative; z-index: 1; }
+.proc-title { font-family: 'Fjalla One', sans-serif; font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); margin-bottom: 0.6rem; }
+.proc-body { font-size: 0.83rem; color: var(--mid-grey); line-height: 1.7; font-weight: 300; }
+
+.area-band { background: var(--dark-grey); padding: 1rem 3rem; text-align: center; font-family: 'Fjalla One', sans-serif; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid-grey); border-top: 2px solid var(--orange); border-bottom: 2px solid rgba(212,98,26,0.3); }
+
+/* CONTACT */
+#contact { background: var(--pale); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.contact-left > p { font-size: 1rem; color: var(--mid-grey); line-height: 1.85; font-weight: 300; max-width: 400px; margin-bottom: 3rem; }
+.ci { margin-bottom: 1.75rem; }
+.ci-label { font-family: 'Fjalla One', sans-serif; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--orange); margin-bottom: 0.35rem; }
+.ci-val { font-size: 1rem; color: var(--charcoal); font-weight: 300; text-decoration: none; transition: color 0.2s; display: block; }
+a.ci-val:hover { color: var(--orange); }
+
+.c-form { background: var(--white); border: 1px solid rgba(42,40,37,0.12); border-top: 4px solid var(--orange); padding: 3rem; }
+.c-form-title { font-family: 'Fjalla One', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--charcoal); margin-bottom: 2rem; }
+.fr { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fg { margin-bottom: 1rem; }
+.fg label { display: block; font-family: 'Fjalla One', sans-serif; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--mid-grey); margin-bottom: 0.4rem; }
+.fg input, .fg select, .fg textarea { width: 100%; background: var(--pale); border: 1px solid rgba(42,40,37,0.15); color: var(--charcoal); padding: 0.75rem 1rem; font-family: 'Source Serif 4', serif; font-size: 0.9rem; border-radius: 1px; transition: border-color 0.2s; outline: none; font-weight: 300; }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--orange); }
+.fg textarea { resize: vertical; min-height: 100px; }
+.fg select option { background: var(--pale); }
+.c-submit { width: 100%; background: var(--charcoal); color: var(--white); border: none; padding: 1rem; font-family: 'Fjalla One', sans-serif; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; border-radius: 1px; margin-top: 0.5rem; transition: all 0.2s; }
+.c-submit:hover { background: var(--orange); transform: translateY(-1px); }
+
+footer { background: var(--black); padding: 3rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; border-top: 2px solid var(--orange); }
+.f-logo { font-family: 'Fjalla One', sans-serif; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); }
+.f-logo span { color: var(--orange); }
+.f-sub { font-family: 'Fjalla One', sans-serif; font-size: 0.65rem; color: var(--dark-grey); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.25rem; }
+.f-links { display: flex; gap: 2rem; list-style: none; }
+.f-links a { font-family: 'Fjalla One', sans-serif; font-size: 0.72rem; color: var(--dark-grey); text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em; transition: color 0.2s; }
+.f-links a:hover { color: var(--orange); }
+.f-copy { font-family: 'Fjalla One', sans-serif; font-size: 0.65rem; color: #2a2825; letter-spacing: 0.08em; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 3rem 1.5rem; }
+  .hero-right { display: none; }
+  .services-header, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .proc-steps { grid-template-columns: 1fr 1fr; }
+  .proc-steps::before { display: none; }
+  .fr { grid-template-columns: 1fr; }
+  .orange-band { padding: 1rem 1.5rem; gap: 1.5rem; }
+  footer { padding: 2rem 1.5rem; }
+  .creds { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">MacLeod <span>Concrete</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Free Quote</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-kicker">Tauranga · Bay of Plenty · 30+ Years</div>
+    <h1 class="hero-title">
+      <span class="outline">Concrete</span>
+      <span class="orange">Done.</span>
+      Right.
+    </h1>
+    <p class="hero-desc">Scott and Ben MacLeod — a family concreting business covering the Bay of Plenty and surrounding areas for over 30 years. Driveways, patios, floors, exposed aggregate and more. Reliable, honest, and built to last.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-orange">Get a Free Quote</a>
+      <a href="#services" class="btn-ghost">Our Services</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-card"><div class="stat-num">30+</div><div><div class="stat-title">Years Experience</div><div class="stat-desc">Family concreting business</div></div></div>
+    <div class="stat-card"><div class="stat-num">BOP</div><div><div class="stat-title">Wide Coverage</div><div class="stat-desc">Tauranga & surrounding areas</div></div></div>
+    <div class="stat-card"><div class="stat-num">Free</div><div><div class="stat-title">No-Obligation Quotes</div><div class="stat-desc">Competitive, upfront pricing</div></div></div>
+    <div class="stat-card"><div class="stat-num">5★</div><div><div class="stat-title">Rated Reviews</div><div class="stat-desc">NoCowboys & Google</div></div></div>
+  </div>
+</section>
+
+<div class="orange-band">
+  <div class="ob-item">Driveways</div><div class="ob-slash">/</div>
+  <div class="ob-item">Patios</div><div class="ob-slash">/</div>
+  <div class="ob-item">Floors</div><div class="ob-slash">/</div>
+  <div class="ob-item">Exposed Aggregate</div><div class="ob-slash">/</div>
+  <div class="ob-item">Coloured Concrete</div><div class="ob-slash">/</div>
+  <div class="ob-item">Imprint Concrete</div>
+</div>
+
+<section id="services">
+  <div class="inner">
+    <div class="services-header">
+      <div>
+        <div class="sec-label">What We Do</div>
+        <h2 class="sec-title">Every pour.<br><span class="orange">Built to last.</span></h2>
+      </div>
+      <div><p>Concrete is what we do — and we do it properly. From standard driveways to decorative exposed aggregate and stamped finishes, MacLeod Concrete has the experience and equipment to deliver a top quality result every time.</p></div>
+    </div>
+    <div class="services-grid">
+      <div class="svc"><div class="svc-num">01</div><div class="svc-name">Driveways</div><p class="svc-body">Plain, coloured, exposed aggregate and imprint/stamped driveways. We do the full job — excavation, formwork, placing and finishing — and leave a driveway that lasts decades.</p></div>
+      <div class="svc"><div class="svc-num">02</div><div class="svc-name">Patios & Paths</div><p class="svc-body">Outdoor entertaining areas, garden paths, pool surrounds and access ways. Standard or decorative finishes — we match the concrete to your home and outdoor space.</p></div>
+      <div class="svc"><div class="svc-num">03</div><div class="svc-name">House & Garage Floors</div><p class="svc-body">Foundations and floors for new homes, garages, sheds and sleepouts. Poured to specification with proper reinforcing, moisture control and a quality finish.</p></div>
+      <div class="svc"><div class="svc-num">04</div><div class="svc-name">Exposed Aggregate</div><p class="svc-body">Exposed aggregate is one of our specialties. A durable, non-slip and attractive finish that suits both modern and traditional properties throughout the Bay of Plenty.</p></div>
+      <div class="svc"><div class="svc-num">05</div><div class="svc-name">Coloured & Stamped Concrete</div><p class="svc-body">Imprint and stamped concrete in a wide range of patterns and colours. Great for driveways, paths and pool surrounds where you want something visually distinctive.</p></div>
+      <div class="svc"><div class="svc-num">06</div><div class="svc-name">Concrete Cleaning & Sealing</div><p class="svc-body">Existing concrete looking tired or stained? We offer concrete cleaning, acid washing and sealing to restore and protect your existing surfaces. Fast and cost-effective.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="inner">
+    <div class="about-grid">
+      <div>
+        <div class="sec-label">About Us</div>
+        <h2 class="sec-title" style="color: var(--white);">Scott & Ben.<br><span class="orange">30 years.</span></h2>
+        <div class="quote-block">
+          <p class="quote-text">"They were the only company that turned up. They knew exactly what to do and made the whole process simple and easy."</p>
+          <div class="quote-attr">— Customer Review</div>
+        </div>
+        <div class="creds">
+          <div class="cred"><div class="cred-dot"></div>30+ Years Experience</div>
+          <div class="cred"><div class="cred-dot"></div>Family Owned & Operated</div>
+          <div class="cred"><div class="cred-dot"></div>Free Quotes</div>
+          <div class="cred"><div class="cred-dot"></div>Competitive Pricing</div>
+          <div class="cred"><div class="cred-dot"></div>Full Excavation & Formwork</div>
+          <div class="cred"><div class="cred-dot"></div>BOP Wide Coverage</div>
+        </div>
+      </div>
+      <div class="about-right">
+        <p>MacLeod Concrete is a small, family-run concreting business operated by Scott and Ben MacLeod. With over 30 years of combined experience, we cover the Bay of Plenty and surrounding areas — from Tauranga and the Mount to Whakatāne, Whitianga, and beyond.</p>
+        <p>We specialise in the full range of residential and commercial concreting — driveways, paths, patios, house and garage floors, exposed aggregate, imprint concrete, and concrete cleaning and sealing. We handle everything: excavation, formwork, placing and finishing.</p>
+        <p>Our reputation is built on showing up, communicating clearly, standing by our quotes, and delivering work that our customers are genuinely happy with. Many of our clients come to us through word-of-mouth — and that's exactly how we like it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="inner">
+    <div class="proc-header">
+      <div class="sec-label">How It Works</div>
+      <h2 class="sec-title">Simple from <span class="orange">start to pour.</span></h2>
+    </div>
+    <div class="proc-steps">
+      <div class="proc-step"><div class="proc-num">1</div><div class="proc-title">Free Quote</div><p class="proc-body">We come out, measure up, and give you a clear competitive quote. We stand by it even if your start date changes.</p></div>
+      <div class="proc-step"><div class="proc-num">2</div><div class="proc-title">We Plan It</div><p class="proc-body">We agree on finish, colour, timeline and access. You know exactly what's happening before we start.</p></div>
+      <div class="proc-step"><div class="proc-num">3</div><div class="proc-title">We Pour</div><p class="proc-body">Excavation, formwork, pour and finish — completed efficiently and to a high standard. Most jobs done in 1-2 days.</p></div>
+      <div class="proc-step"><div class="proc-num">4</div><div class="proc-title">Done Right</div><p class="proc-body">We walk through the finished job with you, remove all barriers and leave your property clean and tidy.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="area-band">Tauranga · Mount Maunganui · Papamoa · Whakatāne · Whitianga · Whangamata · Bay of Plenty & Surrounds</div>
+
+<section id="contact">
+  <div class="inner">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="sec-label">Get in Touch</div>
+        <h2 class="sec-title">Get your<br><span class="orange">free quote.</span></h2>
+        <p>Give Scott or Ben a call or fill in the form below. We'll get back to you quickly with a competitive, no-obligation quote.</p>
+        <div class="ci"><div class="ci-label">Location</div><span class="ci-val">Tauranga City, Bay of Plenty</span></div>
+        <div class="ci"><div class="ci-label">Area Covered</div><span class="ci-val">Bay of Plenty & surrounding areas</span></div>
+        <div class="ci"><div class="ci-label">Quotes</div><span class="ci-val">Free, no-obligation site visits</span></div>
+      </div>
+      <div>
+        <div class="c-form">
+          <div class="c-form-title">Request a Quote</div>
+          <div class="fr">
+            <div class="fg"><label>First Name</label><input type="text" placeholder="Scott"></div>
+            <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+          </div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="you@email.com"></div>
+          <div class="fg"><label>Phone</label><input type="tel" placeholder="021 000 0000"></div>
+          <div class="fg">
+            <label>Service Required</label>
+            <select>
+              <option value="">Select a service...</option>
+              <option>Driveway</option>
+              <option>Patio or Path</option>
+              <option>House or Garage Floor</option>
+              <option>Exposed Aggregate</option>
+              <option>Coloured or Stamped Concrete</option>
+              <option>Concrete Cleaning or Sealing</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg"><label>Tell us about your job</label><textarea placeholder="Location, approximate size, finish type, timeline..."></textarea></div>
+          <button class="c-submit">Send My Request →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="f-logo">MacLeod <span>Concrete</span></div>
+    <div class="f-sub">Scott & Ben MacLeod · Bay of Plenty</div>
+  </div>
+  <ul class="f-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="f-copy">© 2025 MacLeod Concrete. Tauranga, Bay of Plenty.</div>
+</footer>
+
+<script>
+  document.querySelector('.c-submit').addEventListener('click', function(e) {
+    e.preventDefault();
+    this.textContent = "Sent! Scott or Ben will be in touch soon.";
+    this.style.background = '#d4621a';
+    this.disabled = true;
+  });
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--orange)' : ''; });
+  });
+</script>
+</body>
+</html>
